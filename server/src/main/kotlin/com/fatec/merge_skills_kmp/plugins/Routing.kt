@@ -2,6 +2,10 @@ package com.fatec.merge_skills_kmp.plugins
 
 import com.fatec.merge_skills_kmp.routes.courseRoutes
 import com.fatec.merge_skills_kmp.routes.lessonRoutes
+import com.fatec.merge_skills_kmp.routes.userRoutes
+import com.fatec.merge_skills_kmp.routes.questionRoutes
+import com.fatec.merge_skills_kmp.routes.lessonProgressRoutes
+import com.fatec.merge_skills_kmp.routes.questionAttemptRoutes
 import io.github.jan.supabase.SupabaseClient
 import io.ktor.server.application.*
 import io.ktor.server.response.*
@@ -20,6 +24,10 @@ fun Application.configureRouting(supabase: SupabaseClient?) {
         if (supabase != null) {
             courseRoutes(supabase)
             lessonRoutes(supabase)
+            userRoutes(supabase)
+            questionRoutes(supabase)
+            lessonProgressRoutes(supabase)
+            questionAttemptRoutes(supabase)
         } else {
             route("/api") {
                 get("{...}") {

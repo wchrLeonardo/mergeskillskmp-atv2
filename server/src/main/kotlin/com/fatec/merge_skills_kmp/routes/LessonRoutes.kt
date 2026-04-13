@@ -14,6 +14,17 @@ import io.ktor.server.routing.post
 import io.ktor.server.routing.route
 
 fun Route.lessonRoutes(supabase: SupabaseClient) {
+    route("/api/lessons") {
+        get {
+            try {
+                val lessons = supabase.postgrest["lessons"].select().decodeList<Lesson>()
+                call.respond(lessons)
+            } catch (e: Exception) {
+                call.respond(HttpStatusCode.InternalServerError, mapOf("error" to e.message))
+            }
+        }
+    }
+
     route("/api/courses/{id}/lessons") {
         get {
             try {
